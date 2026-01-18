@@ -30,6 +30,7 @@ option {
 }
 
 @media (max-width: 768px) {
+
   .skinHeader.semiTransparent,
   .skinHeader,
   .actionSheet,
@@ -38,7 +39,7 @@ option {
     backdrop-filter: var(--blur) !important;
   }
 }
- 
+
 
 .skinHeader,
 .actionSheet {
@@ -89,6 +90,7 @@ option {
 
 .listItem {
   transition: 0.3s all ease-in-out;
+  border-radius: 10px !important;
 }
 
 .listItem:hover {
@@ -97,32 +99,54 @@ option {
   backdrop-filter: var(--blur);
 }
 
+.listItemImage {
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+.listItemImageButton {
+  backdrop-filter: var(--blur) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+  background: rgba(0, 0, 0, 0.6) !important;
+  border: none !important;
+  border-radius: 10em;
+  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.5);
+  transition: background 0.3s ease-in-out, box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out !important;
+}
+
+.listItemImageButton:hover {
+  transform: scale(1.1) !important;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.7);
+  background: rgba(0, 0, 0, 0.3) !important;
+}
+
 .cardBox {
   background: linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
-              var(--border-color) border-box;
+    var(--border-color) border-box;
   border: 1px solid transparent;
   border-radius: 15px;
   box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.3);
-  padding: 25px;
+  overflow: hidden;
+  padding: 0;
   transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
 }
 
-.itemsContainer > .card > .cardBox:hover {
+.itemsContainer>.card>.cardBox:hover {
   transform: translateY(-5px);
   box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.3);
 }
 
-.itemsContainer > .card > .cardBox:active {
+.itemsContainer>.card>.cardBox:active {
   transform: translateY(-9px);
   box-shadow: 12px 12px 20px rgba(0, 0, 0, 0.3);
 }
 
-.homeLibraryButton{
+.homeLibraryButton {
   backdrop-filter: var(--blur) !important;
   -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
   border-image-source: var(--border-color);
   background: linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
-              var(--border-color) border-box;
+    var(--border-color) border-box;
   border: 1px solid transparent;
   border-radius: 15px;
   box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.3);
@@ -139,16 +163,19 @@ option {
   box-shadow: 12px 12px 20px rgba(0, 0, 0, 0.3);
 }
 
-.fab:focus, .raised:focus {
+.fab:focus,
+.raised:focus {
   background: linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
-              var(--border-color) border-box;
+    var(--border-color) border-box;
 }
 
-.cardBox:not(.visualCardBox) .cardPadder, .cardContent-shadow {
+.cardBox:not(.visualCardBox) .cardPadder,
+.cardContent-shadow {
   box-shadow: 0px 0px 0px rgba(0, 0, 0, 0);
 }
 
-.cardBox:not(.visualCardBox) .cardPadder, .cardContent-shadow {
+.cardBox:not(.visualCardBox) .cardPadder,
+.cardContent-shadow {
   box-shadow: 0px 0px 0px rgba(0, 0, 0, 0);
 }
 
@@ -165,8 +192,8 @@ option {
 .itemsContainer.vertical-wrap {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--Card-gap);                
-  padding-inline: 1.5vw;     
+  gap: var(--Card-gap);
+  padding-inline: 1.5vw;
 }
 
 
@@ -193,8 +220,8 @@ option {
 }
 
 .layout-desktop .detailPageContent,
-.layout-desktop .infoWrapper, 
-.layout-desktop .mainDetailButtons{
+.layout-desktop .infoWrapper,
+.layout-desktop .mainDetailButtons {
   padding-left: 5%;
 }
 
@@ -239,8 +266,8 @@ html.preload.layout-desktop {
   width: 80vw;
 }
 
-#reactRoot:has(.skinHeader.semiTransparent) > .backgroundContainer.withBackdrop,
-#reactRoot > .skinHeader.semiTransparent + .backgroundContainer.withBackdrop {
+#reactRoot:has(.skinHeader.semiTransparent)>.backgroundContainer.withBackdrop,
+#reactRoot>.skinHeader.semiTransparent+.backgroundContainer.withBackdrop {
   background-color: transparent;
   background:
     linear-gradient(90deg, rgb(24, 24, 24), rgba(24, 24, 24, 0) 60%),
@@ -270,21 +297,19 @@ html.preload.layout-desktop {
   margin-top: -65vh;
 }
 
-.skinHeader:has(.noHomeButtonHeader)
-  .backdropContainer {
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    background-color: #18181849;
-    width: 100vw;
-    left: 0;
-  }
+.skinHeader:has(.noHomeButtonHeader) .backdropContainer {
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  background-color: #18181849;
+  width: 100vw;
+  left: 0;
+}
 
 
 
-  .skinHeader:has(.noHomeButtonHeader)
-    .layout-desktop .backgroundContainer {
-    display: none;
-  }
+.skinHeader:has(.noHomeButtonHeader) .layout-desktop .backgroundContainer {
+  display: none;
+}
 
 .skinHeader.noHomeButtonHeader .backdropContainer {
   backdrop-filter: blur(16px) saturate(180%);
@@ -300,7 +325,7 @@ html.preload.layout-desktop {
 
 
 
-#reactRoot:not(:has(.skinHeader.semiTransparent)) > .backgroundContainer.withBackdrop {
+#reactRoot:not(:has(.skinHeader.semiTransparent))>.backgroundContainer.withBackdrop {
   position: fixed !important;
   overflow: visible !important;
   background: none;
@@ -315,21 +340,23 @@ html.preload.layout-desktop {
   z-index: 0;
 }
 
-#reactRoot:not(:has(.skinHeader.semiTransparent)) > .backgroundContainer.withBackdrop::before {
+#reactRoot:not(:has(.skinHeader.semiTransparent))>.backgroundContainer.withBackdrop::before {
   content: '';
   position: absolute;
-  top: -40px; right: -40px;
-  bottom: -40px; left: -40px;
+  top: -40px;
+  right: -40px;
+  bottom: -40px;
+  left: -40px;
   pointer-events: none;
   backdrop-filter: blur(30px) saturate(80%) brightness(60%);
   -webkit-backdrop-filter: blur(30px) saturate(80%) brightness(60%);
   background: none;
   background-color: #18181849;
-  z-index: -1; 
-  
+  z-index: -1;
+
 }
 
-#reactRoot:not(:has(.skinHeader.semiTransparent)) > .backdropContainer > .backdropImage {
+#reactRoot:not(:has(.skinHeader.semiTransparent))>.backdropContainer>.backdropImage {
   animation-name: parralax;
   animation-duration: 1ms;
   animation-direction: alternate;
@@ -340,6 +367,7 @@ html.preload.layout-desktop {
   from {
     transform: translateY(120px);
   }
+
   to {
     transform: translateY(-120px);
   }
@@ -347,7 +375,7 @@ html.preload.layout-desktop {
 
 
 
-#reactRoot:not(:has(.skinHeader.semiTransparent)) >  .backdropContainer {
+#reactRoot:not(:has(.skinHeader.semiTransparent))>.backdropContainer {
   height: 100vh;
   left: 0;
   position: fixed !important;
@@ -359,9 +387,11 @@ html.preload.layout-desktop {
   0% {
     transform: scale(1.3) translateX(0px);
   }
+
   50% {
     transform: scale(1.5) translateX(-50px);
   }
+
   100% {
     transform: scale(1.3) translateX(0px);
   }
@@ -404,7 +434,7 @@ html.preload.layout-desktop {
 .cardOverlayFab-primary {
   -webkit-backdrop-filter: blur(16px) saturate(180%);
   background: linear-gradient(rgba(32, 32, 32, 0.1), rgba(32, 32, 32, 0.1)) padding-box,
-              var(--border-color) border-box;
+    var(--border-color) border-box;
   background-color: rgba(0, 164, 220, 0.4);
   backdrop-filter: var(--blur);
   border: 2px solid transparent;
@@ -412,7 +442,7 @@ html.preload.layout-desktop {
 
 .cardOverlayFab-primary:hover {
   background: linear-gradient(rgba(0, 164, 220, 0.1), rgba(0, 164, 220, 0.1)) padding-box,
-              var(--border-color) border-box;
+    var(--border-color) border-box;
 }
 
 .itemProgressBarForeground {
@@ -421,7 +451,7 @@ html.preload.layout-desktop {
   z-index: 1;
 }
 
-.innerCardFooter > .itemProgressBar {
+.innerCardFooter>.itemProgressBar {
   -webkit-backdrop-filter: blur(16px) saturate(180%);
   backdrop-filter: var(--blur);
   background-color: #18181849;
@@ -442,7 +472,7 @@ h2 {
 
 .layout-desktop .btnPlay {
   background: linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
-              var(--border-color) border-box;
+    var(--border-color) border-box;
   border: 1px solid transparent;
   border-radius: 2em;
 }
@@ -487,13 +517,20 @@ h2 {
 }
 
 
-.cardBox:not(.visualCardBox) .cardPadder{
+.cardBox:not(.visualCardBox) .cardPadder {
   background-color: #00000000;
 }
 
 .cardImageContainer {
   border-top-right-radius: 15px;
   border-top-left-radius: 15px;
+}
+
+.cardScalable .cardImageContainer.coveredImage {
+  background-position: center top !important;
+  background-size: cover !important;
+  top: -15% !important;
+  height: 115% !important;
 }
 
 
@@ -506,7 +543,7 @@ h2 {
   border-radius: 1em;
   -webkit-backdrop-filter: blur(16px) saturate(180%);
   backdrop-filter: var(--liquid-glass) !important;
-  background-color: #18181849; 
+  background-color: #18181849;
   z-index: 1;
 }
 
@@ -521,23 +558,26 @@ h2 {
 .nowPlayingBar::before {
   content: "";
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   border-radius: inherit;
   background: var(--border-color);
-  padding: 1px; 
+  padding: 1px;
   -webkit-mask:
-    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
   mask:
-    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
-          mask-composite: exclude;
+  mask-composite: exclude;
   z-index: -1;
 }
 
 
-.nowPlayingBarPositionContainer{
+.nowPlayingBarPositionContainer {
   top: 3em;
   left: 30em;
   right: 30em;
@@ -547,7 +587,7 @@ h2 {
   top: -.04em;
 }
 
-.mdl-slider-background-flex{
+.mdl-slider-background-flex {
   height: .3em !important;
 }
 
@@ -560,18 +600,14 @@ h2 {
   background-size: auto;
   background-position: initial;
   animation: rotating 4s linear infinite;
-  -webkit-mask: 
-    radial-gradient(
-      circle at center,       
-      transparent 20%,        
-      black 21%             
-    ) no-repeat center/100% 100%;
-  mask: 
-    radial-gradient(
-      circle at center,
+  -webkit-mask:
+    radial-gradient(circle at center,
       transparent 20%,
-      black 21%
-    ) no-repeat center/100% 100%;
+      black 21%) no-repeat center/100% 100%;
+  mask:
+    radial-gradient(circle at center,
+      transparent 20%,
+      black 21%) no-repeat center/100% 100%;
 
   background-clip: padding-box;
 }
@@ -579,12 +615,12 @@ h2 {
 
 
 .sliderBubble {
-  background-color: #000000; 
+  background-color: #000000;
 
   z-index: 1;
 }
 
-.sliderBubbleText{
+.sliderBubbleText {
   font-size: medium;
 }
 
@@ -592,12 +628,13 @@ h2 {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
 }
 
-.nowPlayingPageImage{
+.nowPlayingPageImage {
   border-radius: 10em;
   margin: 1em;
   height: 15em;
@@ -606,39 +643,31 @@ h2 {
   background-position: initial;
   animation: rotating 4s linear infinite paused;
 
-  -webkit-mask: 
-    radial-gradient(
-      circle at center,       
-      transparent 20%,        
-      black 21%             
-    ) no-repeat center/100% 100%;
-  mask: 
-    radial-gradient(
-      circle at center,
+  -webkit-mask:
+    radial-gradient(circle at center,
       transparent 20%,
-      black 21%
-    ) no-repeat center/100% 100%;
+      black 21%) no-repeat center/100% 100%;
+  mask:
+    radial-gradient(circle at center,
+      transparent 20%,
+      black 21%) no-repeat center/100% 100%;
 
   background-clip: padding-box;
 }
 
-.nowPlayingInfoContainer:has(.nowPlayingInfoControls .material-icons.pause_circle_filled)
-  .nowPlayingPageImage {
+.nowPlayingInfoContainer:has(.nowPlayingInfoControls .material-icons.pause_circle_filled) .nowPlayingPageImage {
   animation-play-state: running;
 }
 
-.nowPlayingInfoContainer:has(.nowPlayingInfoControls .material-icons.play_circle_filled)
-  .nowPlayingPageImage {
+.nowPlayingInfoContainer:has(.nowPlayingInfoControls .material-icons.play_circle_filled) .nowPlayingPageImage {
   animation-play-state: paused;
 }
 
-.nowPlayingBarTop:has(.nowPlayingBarCenter .material-icons.pause_circle_filled)
-  .nowPlayingImage {
+.nowPlayingBarTop:has(.nowPlayingBarCenter .material-icons.pause_circle_filled) .nowPlayingImage {
   animation-play-state: running;
 }
 
-.nowPlayingBarTop:has(.nowPlayingBarCenter .material-icons.play_arrow)
-  .nowPlayingImage {
+.nowPlayingBarTop:has(.nowPlayingBarCenter .material-icons.play_arrow) .nowPlayingImage {
   animation-play-state: paused;
 }
 
@@ -646,7 +675,7 @@ h2 {
 .layout-desktop:has(.backgroundContainer:not(.withBackdrop)) .detailImageContainer .card:has(.cardImageIcon.person) {
   display: block !important;
   left: 60vw;
-  top: 10vh;
+  top: -25vh !important;
   position: absolute;
   border-radius: 30px;
   max-width: 280px;
@@ -655,9 +684,18 @@ h2 {
 .layout-desktop:has(.backgroundContainer:not(.withBackdrop)) .detailImageContainer .card:not(:has(.cardImageIcon.tv)) {
   display: block !important;
   left: 60vw;
-  top: 10vh;
+  top: -5vh !important;
   position: absolute;
   border-radius: 30px;
+}
+
+.layout-desktop:has(.backgroundContainer:not(.withBackdrop)) .detailImageContainer .card.portraitCard,
+.layout-desktop:has(.backgroundContainer:not(.withBackdrop)) .detailImageContainer .card.squareCard,
+.layout-desktop:has(.backgroundContainer:not(.withBackdrop)) .detailImageContainer .card:has(.cardImageIcon.person),
+.layout-desktop:has(.backgroundContainer:not(.withBackdrop)) .detailImageContainer .card:has(.cardImageIcon.movie):not(.backdropCard):not(.thumbCard):not(.landscapeCard),
+.layout-desktop:has(.backgroundContainer:not(.withBackdrop)) .detailImageContainer .card:has(.cardImageIcon.boxSet),
+.layout-desktop:has(.backgroundContainer:not(.withBackdrop)) .detailImageContainer .card:has(.cardImageIcon.musicAlbum) {
+  top: -25vh !important;
 }
 
 .layout-desktop:has(.backgroundContainer:not(.withBackdrop)) .detailImageContainer .card:has(.cardImageIcon.tv) {
@@ -665,25 +703,26 @@ h2 {
 
 }
 
-.layout-desktop [dir=ltr] .detailRibbon, .layout-tv [dir=ltr] .detailRibbon {
+.layout-desktop [dir=ltr] .detailRibbon,
+.layout-tv [dir=ltr] .detailRibbon {
   display: contents;
   padding-left: 0;
   background: #00000000;
 }
 
-.noBackdropTransparency .detailPagePrimaryContainer{
+.noBackdropTransparency .detailPagePrimaryContainer {
   background-color: #00000000;
 }
 
 
-.collectionItems{
+.collectionItems {
   width: 90vw;
 }
 
-.vertical-list{
+.vertical-list {
   width: 90vw;
 }
 
-#listChildrenCollapsible{
+#listChildrenCollapsible {
   width: 90vw;
 }
