@@ -11,6 +11,11 @@
   --card-gap: 1vw;
 }
 
+html,
+html.layout-desktop {
+  background-color: #181818;
+}
+
 html {
   box-sizing: border-box;
   font-family: "Inter", sans-serif !important;
@@ -20,10 +25,11 @@ html {
 
 .skinHeader.semiTransparent,
 .skinHeader,
+.MuiAppBar-root.MuiAppBar-positionFixed,
 .actionSheet,
 select:enabled,
 option {
-  background-color: var(--bg-color);
+  background-color: var(--bg-color) !important;
   backdrop-filter: var(--liquid-glass) !important;
   -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
 
@@ -33,6 +39,7 @@ option {
 
   .skinHeader.semiTransparent,
   .skinHeader,
+  .MuiAppBar-root.MuiAppBar-positionFixed,
   .actionSheet,
   select:enabled,
   option {
@@ -44,6 +51,16 @@ option {
 .skinHeader,
 .actionSheet {
   border: 1px solid transparent;
+  border-image-slice: 1;
+  border-image-source: var(--border-color);
+}
+
+.MuiAppBar-root.MuiAppBar-positionFixed {
+  box-sizing: border-box;
+  box-shadow: none;
+  border-style: solid;
+  border-width: 0 0 1px 0;
+  border-color: transparent;
   border-image-slice: 1;
   border-image-source: var(--border-color);
 }
